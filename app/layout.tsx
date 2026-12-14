@@ -7,15 +7,15 @@ import AppInstallManager from "@/app/components/app/AppInstallManager";
 import PremiumAppShell from "@/app/components/app/PremiumAppShell";
 
 export const metadata: Metadata = {
-  title: "KOMPASI | დაცული QR კავშირი",
+  title: "QR RETURN | დაცული QR კავშირი",
   description:
     "QR პროფილების, დაკარგული ნივთებისა და უსაფრთხო კავშირის ერთიანი სისტემა.",
   manifest: "/manifest.webmanifest",
-  applicationName: "KOMPASI",
+  applicationName: "QR RETURN",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "KOMPASI",
+    title: "QR RETURN",
   },
   icons: {
     icon: [
