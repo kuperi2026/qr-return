@@ -106,14 +106,18 @@ export default function HomeHero({ ka }: { ka: boolean }) {
       <div className="homeHeroInner">
         <div className="heroStage">
           <article className="ecosystemCircle">
-            <h1>{ka ? <>შექმენი შენი ციფრული QR პროფილი <strong>20 წამში.</strong></> : <>Create your digital QR profile in <strong>20 seconds.</strong></>}</h1>
+            <h1>{ka ? <>დაკარგე ნივთი? <strong>მპოვნელი ერთი სკანით დაგიკავშირდება.</strong></> : <>Lost something? <strong>One scan connects the finder to you.</strong></>}</h1>
+            <nav className="quickLinks" aria-label={ka ? "პროდუქტის არჩევა" : "Choose a product"}>
+              <a href="#qr-products">{ka ? "ნახე 8 პროდუქტი" : "Explore 8 products"} <span aria-hidden="true">↓</span></a>
+              <a href="/store">{ka ? "მაღაზია" : "Shop"} <span aria-hidden="true">→</span></a>
+            </nav>
           </article>
           <HomeSupportCards ka={ka}/>
         </div>
 
-        <section className="productShowcase" aria-label={ka ? "QR RETURN პროდუქტები" : "QR RETURN products"}>
+        <section id="qr-products" className="productShowcase" aria-label={ka ? "QR RETURN პროდუქტები" : "QR RETURN products"}>
           <div className="productHeading">
-            <span>QR RETURN · PRODUCTS</span>
+            <span>{ka ? "QR RETURN · პროდუქტები" : "QR RETURN · PRODUCTS"}</span>
             <h2>{ka ? "ერთი სისტემა — ყველაფრისთვის, რაც მნიშვნელოვანია." : "One system — for everything that matters."}</h2>
           </div>
           <div className="productRail">
@@ -220,6 +224,13 @@ export default function HomeHero({ ka }: { ka: boolean }) {
         .productRail .dogCopy,.productRail .catProduct .dogCopy{width:100%;min-height:142px;padding:16px 2px 0;align-items:center;text-align:center}.productRail .dogCopy:before{width:30px;margin-bottom:11px}.productRail .dogCopy h3{font-size:14px;line-height:1.35;letter-spacing:-.15px}.productRail .dogCopy a{min-width:94px;min-height:38px;margin-top:auto;padding:0 11px;gap:11px;border-radius:10px;font-size:12px}.productRail .dogCopy a span{font-size:16px}
         @media(max-width:900px){.productShowcase{width:calc(100vw - 24px)}.productRail{grid-template-columns:repeat(8,145px);gap:20px;justify-content:start}.productRail .dogProduct{width:auto;min-width:145px}.productRail .dogVisual,.productRail .catProduct .dogVisual{width:145px;border-radius:50%}.productRail .dogCopy h3{font-size:14px}}
         @media(max-width:700px){.productShowcase{width:calc(100vw - 28px);margin-top:44px}.productRail{margin-top:28px;padding:6px 5px 18px;display:grid;grid-template-columns:repeat(8,136px);gap:18px;overflow-x:auto}.productRail .dogProduct{width:auto;min-width:136px}.productRail .dogVisual,.productRail .catProduct .dogVisual{width:136px;border-radius:50%}.productRail .dogCopy,.productRail .catProduct .dogCopy{min-height:138px;padding-top:14px}.productRail .dogCopy h3{font-size:13px;line-height:1.35}.productRail .dogCopy a{margin-top:auto}.bottomAccountNote{margin-top:52px;padding:20px 18px}.bottomAccountNote p{font-size:14px}}
+        .quickLinks{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px auto 0}
+        .quickLinks a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:0 20px;border:2px solid white;border-radius:14px;background:white;color:#073969;text-decoration:none;font-size:16px;font-weight:700}
+        .quickLinks a:last-child{background:#ffe3a7;border-color:#ffe3a7}
+        .quickLinks a:hover{background:#e1efff}
+        .quickLinks a:focus-visible{outline:3px solid white;outline-offset:4px}
+        #qr-products{scroll-margin-top:24px}
+        @media(max-width:480px){.quickLinks{display:grid;grid-template-columns:1fr;width:100%;max-width:310px}}
       `}</style>
     </section>
   );
